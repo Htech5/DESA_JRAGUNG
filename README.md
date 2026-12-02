@@ -1,8 +1,27 @@
 # Website Desa Jragung
 
-Website informasi pati jagung dan wisata edukasi, menggunakan React 19 dan Vite 6.
+Website informasi desa dan wisata edukasi pati jagung Desa Jragung, Kabupaten Semarang/Demak. Dibangun dengan React 19 dan Vite 6.
 
 Production: https://desa-jragung.vercel.app/
+
+## Fitur utama
+
+- **Beranda & profil desa**: video latar bendungan Jragung (dapat dijeda, mengikuti preferensi pengurangan gerakan perangkat/`prefers-reduced-motion`).
+- **Katalog hasil olahan**: menampilkan produk petani — Pati Jagung (Maizena) kemasan 500 g, Paket Agroeduwisata, dan Ampas Jagung Basah (pakan ternak) sebagai hasil samping produksi.
+- **Destinasi wisata**: Bendungan Jragung (Kedung Glatik, Pringapus), Jati Park (Karangawen, Demak), dan Sendang Wuluh — masing-masing dengan peta Google Maps berbasis nama kawasan, area, dan catatan akses.
+- **Formulir rencana kunjungan**: menyusun pesan WhatsApp di browser untuk PIC (Bagus, +62 815-4846-2747). Data tidak disimpan di server; pesan dikirim sendiri oleh pengguna.
+- **Harga tidak ditampilkan**: pemesanan dan konfirmasi harga diarahkan langsung ke PIC via WhatsApp.
+- **SEO dasar**: `public/robots.txt` dan `public/sitemap.xml` untuk konfigurasi penelusuran, plus gambar share (`jragung-social.jpg`).
+
+## Teknologi
+
+| Bagian | Pilihan |
+|---|---|
+| Framework UI | React 19 |
+| Build tool | Vite 6 |
+| Ikon | lucide-react |
+| Hosting | Vercel |
+| Font | Alex Brush, DM Sans, Lora Italic, Manrope (self-hosted `.woff2`) |
 
 ## Menjalankan lokal
 
@@ -20,20 +39,28 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Hasil siap hosting ada di `dist/`. Folder ini dihasilkan ulang saat build.
+Hasil siap hosting ada di `dist/`. Folder ini dihasilkan ulang saat build dan tidak masuk Git.
 
 ## Struktur proyek
 
-- `src/main.jsx`: konten, katalog, destinasi, peta, formulir rencana kunjungan, dan interaksi.
-- `src/style.css`: fondasi layout dan animasi.
-- `src/refinements.css`: tampilan akhir, palet, keterbacaan, dan penyesuaian ponsel.
-- `public/images/`: foto, logo, poster video, dan gambar berbagi yang dipakai website.
-- `public/videos/jragung-bendungan-v2.mp4`: video aktif, sekitar 9 detik, 720p/30fps.
-- `public/fonts/`: font lokal.
-- `public/robots.txt` dan `public/sitemap.xml`: konfigurasi penelusuran.
-- `.vercel/project.json`: hubungan project Vercel lokal; tidak masuk Git.
+```
+.
+├── index.html                  Entry HTML, meta tag, dan mount point React
+├── package.json                Dependensi dan skrip (dev/build/preview)
+├── src/
+│   ├── main.jsx                Konten, katalog produk, destinasi, peta, formulir, interaksi
+│   ├── style.css                Fondasi layout dan animasi
+│   └── refinements.css          Tampilan akhir: palet, keterbacaan, penyesuaian ponsel
+├── public/
+│   ├── images/                  Foto produk/destinasi, logo, poster video, gambar share
+│   ├── videos/jragung-bendungan-v2.mp4   Video latar aktif (~9 detik, 720p/30fps)
+│   ├── fonts/                    Font lokal (.woff2)
+│   ├── robots.txt, sitemap.xml   Konfigurasi penelusuran
+│   └── .vercel/project.json      Hubungan project Vercel lokal (tidak masuk Git)
+└── Jalankan Website.cmd         Shortcut jalankan dev server di Windows
+```
 
-`node_modules/` berisi dependensi untuk menjalankan proyek. `node_modules/` dan `dist/` tidak masuk Git.
+`node_modules/` dan `dist/` tidak masuk Git — lihat `.gitignore`.
 
 ## Konten dan pemesanan
 
